@@ -1,0 +1,224 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard - Life Blood Bank</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">🩸 Life Blood Bank</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="AvailableBloodGroups.html">Blood Groups</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="RequestBlood.html">Request Blood</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Login.html">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Dashboard Welcome -->
+<section class="dashboard-hero">
+    <div class="container">
+        <h1>Welcome to Your Dashboard ❤️</h1>
+        <p>Manage your profile, donations and blood requests in one place.</p>
+    </div>
+</section>
+
+<!-- Dashboard Summary -->
+<section class="dashboard-section">
+    <div class="container">
+
+        <div class="dashboard-heading">
+            <h2>My Dashboard</h2>
+            <p>Here is an overview of your blood donation activity.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Profile Card -->
+            <div class="col-md-4">
+                <div class="dashboard-card profile-card">
+                    <div class="dashboard-card-icon">👤</div>
+                    <h4>My Profile</h4>
+                    <p><strong>Name:</strong> Demo User</p>
+                    <p><strong>Email:</strong> demo@gmail.com</p>
+                    <p><strong>Blood Group:</strong> O+</p>
+                    <p><strong>Phone:</strong> 9876543210</p>
+
+                    <button class="dashboard-btn"
+                            onclick="editProfile()">
+                        Edit Profile
+                    </button>
+                </div>
+            </div>
+
+            <!-- Donation Card -->
+            <div class="col-md-4">
+                <div class="dashboard-card donation-card">
+                    <div class="dashboard-card-icon">🩸</div>
+                    <h4>My Donations</h4>
+                    <h2>2</h2>
+                    <p>Total Blood Donations</p>
+                    <a href="#donationHistory" class="dashboard-btn">
+                        View History
+                    </a>
+                </div>
+            </div>
+
+            <!-- Request Card -->
+            <div class="col-md-4">
+                <div class="dashboard-card request-card">
+                    <div class="dashboard-card-icon">📋</div>
+                    <h4>My Requests</h4>
+                    <h2>1</h2>
+                    <p>Total Blood Requests</p>
+                    <a href="#myRequests" class="dashboard-btn">
+                        View Requests
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- My Blood Requests -->
+<section class="dashboard-list-section" id="myRequests">
+    <div class="container">
+        <h2>My Blood Requests</h2>
+        <p class="section-subtitle">Track your blood request details.</p>
+
+        <div class="table-responsive">
+            <table class="table dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Blood Group</th>
+                        <th>Units</th>
+                        <th>Hospital</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>REQ001</td>
+                        <td>O+</td>
+                        <td>2</td>
+                        <td>City Hospital</td>
+                        <td><span class="status-pending">Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Donation History -->
+<section class="dashboard-list-section donation-history-section" id="donationHistory">
+    <div class="container">
+        <h2>Donation History</h2>
+        <p class="section-subtitle">Thank you for being a lifesaver!</p>
+
+        <div class="table-responsive">
+            <table class="table dashboard-table">
+                <thead>
+                    <tr>
+                        <th>Donation ID</th>
+                        <th>Date</th>
+                        <th>Blood Group</th>
+                        <th>Units Donated</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>DON001</td>
+                        <td>10-08-2026</td>
+                        <td>O+</td>
+                        <td>1 Unit</td>
+                        <td><span class="status-approved">Verified</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>DON002</td>
+                        <td>15-02-2026</td>
+                        <td>O+</td>
+                        <td>1 Unit</td>
+                        <td><span class="status-approved">Verified</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Actions -->
+<section class="dashboard-actions-section">
+    <div class="container text-center">
+        <h2>Quick Actions</h2>
+        <p>What would you like to do today?</p>
+
+        <div class="dashboard-actions">
+            <a href="Register.html" class="dashboard-action-btn">
+                🩸 Register as Donor
+            </a>
+
+            <a href="RequestBlood.html" class="dashboard-action-btn">
+                🏥 Request Blood
+            </a>
+
+            <a href="AvailableBloodGroups.html" class="dashboard-action-btn">
+                ❤️ View Blood Groups
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container text-center">
+        <h4>🩸 Life Blood Bank</h4>
+        <p>Every Drop Counts. Every Life Matters.</p>
+
+        <div class="footer-copy">
+            <p class="mb-0">&copy; 2026 Life Blood Bank. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function editProfile() {
+        alert("Edit Profile feature will be available soon!");
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

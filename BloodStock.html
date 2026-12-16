@@ -1,0 +1,335 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Stock - Life Blood Bank</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a class="navbar-brand text-white" href="index.html">🩸 Life Blood Bank</a>
+
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link text-white" href="AdminDashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="ManageDonors.html">Manage Donors</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="ManageRequests.html">Manage Requests</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="ManageUsers.html">Manage Users</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="Login.html">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="blood-stock-hero">
+    <div class="container">
+        <h1>Manage Blood Stock</h1>
+        <p>View and manage available blood units</p>
+    </div>
+</section>
+
+<!-- Summary Cards -->
+<section class="container stock-summary-section">
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="stock-summary-card">
+                <h3 id="totalUnits">114</h3>
+                <p>Total Blood Units</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stock-summary-card">
+                <h3>8</h3>
+                <p>Blood Groups</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="stock-summary-card">
+                <h3 id="lowStockCount">2</h3>
+                <p>Low Stock Groups</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Blood Stock Table -->
+<section class="container manage-stock-section">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap mb-3">
+        <h2 class="stock-heading">Available Blood Stock</h2>
+
+        <button class="add-stock-btn" onclick="addStock()">
+            + Add Blood Stock
+        </button>
+    </div>
+
+    <input type="text" id="stockSearch"
+        class="stock-search-box"
+        placeholder="Search blood group...">
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover stock-table">
+            <thead>
+                <tr>
+                    <th>Stock ID</th>
+                    <th>Blood Group</th>
+                    <th>Available Units</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="stockTable">
+
+                <tr>
+                    <td>STK001</td>
+                    <td>A+</td>
+                    <td class="unit-count">25</td>
+                    <td><span class="stock-available">Available</span></td>
+                    <td>
+                        <button class="stock-update-btn" onclick="updateStock(this)">Update</button>
+                        <button class="stock-delete-btn" onclick="deleteStock(this)">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>STK002</td>
+                    <td>A-</td>
+                    <td class="unit-count">10</td>
+                    <td><span class="stock-available">Available</span></td>
+                    <td>
+                        <button class="stock-update-btn" onclick="updateStock(this)">Update</button>
+                        <button class="stock-delete-btn" onclick="deleteStock(this)">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>STK003</td>
+                    <td>B+</td>
+                    <td class="unit-count">18</td>
+                    <td><span class="stock-available">Available</span></td>
+                    <td>
+                        <button class="stock-update-btn" onclick="updateStock(this)">Update</button>
+                        <button class="stock-delete-btn" onclick="deleteStock(this)">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>STK004</td>
+                    <td>B-</td>
+                    <td class="unit-count">8</td>
+                    <td><span class="stock-low">Low Stock</span></td>
+                    <td>
+                        <button class="stock-update-btn" onclick="updateStock(this)">Update</button>
+                        <button class="stock-delete-btn" onclick="deleteStock(this)">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>STK005</td>
+                    <td>AB+</td>
+                    <td class="unit-count">12</td>
+                    <td><span class="stock-available">Available</span></td>
+                    <td>
+                        <button class="stock-update-btn" onclick="updateStock(this)">Update</button>
+                        <button class="stock-delete-btn" onclick="deleteStock(this)">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>STK006</td>
+                    <td>AB-</td>
+                    <td class="unit-count">5</td>
+                    <td><span class="stock-low">Low Stock</span></td>
+                    <td>
+                        <button class="stock-update-btn" onclick="updateStock(this)">Update</button>
+                        <button class="stock-delete-btn" onclick="deleteStock(this)">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>STK007</td>
+                    <td>O+</td>
+                    <td class="unit-count">30</td>
+                    <td><span class="stock-available">Available</span></td>
+                    <td>
+                        <button class="stock-update-btn" onclick="updateStock(this)">Update</button>
+                        <button class="stock-delete-btn" onclick="deleteStock(this)">Delete</button>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>STK008</td>
+                    <td>O-</td>
+                    <td class="unit-count">6</td>
+                    <td><span class="stock-low">Low Stock</span></td>
+                    <td>
+                        <button class="stock-update-btn" onclick="updateStock(this)">Update</button>
+                        <button class="stock-delete-btn" onclick="deleteStock(this)">Delete</button>
+                    </td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <p id="noStockMessage" style="display:none; color:red;">
+        No blood group found.
+    </p>
+
+    <div class="text-center">
+        <a href="AdminDashboard.html" class="stock-back-btn">Back to Dashboard</a>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container text-center">
+        <h4>🩸 Life Blood Bank</h4>
+        <p>Every Drop Counts. Every Life Matters.</p>
+        <div class="footer-copy">
+            <p class="mb-0">&copy; 2026 Life Blood Bank. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function updateSummary() {
+        let rows = document.querySelectorAll("#stockTable tr");
+        let total = 0;
+        let lowCount = 0;
+
+        rows.forEach(function(row) {
+            let units = Number(row.querySelector(".unit-count").innerText);
+            total += units;
+
+            let status = row.querySelector("td:nth-child(4)");
+
+            if (units <= 10) {
+                status.innerHTML = '<span class="stock-low">Low Stock</span>';
+                lowCount++;
+            } else {
+                status.innerHTML = '<span class="stock-available">Available</span>';
+            }
+        });
+
+        document.getElementById("totalUnits").innerText = total;
+        document.getElementById("lowStockCount").innerText = lowCount;
+    }
+
+    // Search Blood Groups
+    document.getElementById("stockSearch").addEventListener("keyup", function() {
+        let value = this.value.toLowerCase();
+        let rows = document.querySelectorAll("#stockTable tr");
+        let count = 0;
+
+        rows.forEach(function(row) {
+            if (row.innerText.toLowerCase().includes(value)) {
+                row.style.display = "";
+                count++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        document.getElementById("noStockMessage").style.display =
+            count === 0 ? "block" : "none";
+    });
+
+    // Add Blood Stock
+    function addStock() {
+        let group = prompt("Enter Blood Group (A+, A-, B+, B-, AB+, AB-, O+, O-):");
+
+        if (!group) return;
+
+        group = group.trim().toUpperCase();
+
+        let validGroups = ["A+", "A-", "B+", "B-", "AB+", "AB-", "O+", "O-"];
+
+        if (!validGroups.includes(group)) {
+            alert("Please enter a valid blood group.");
+            return;
+        }
+
+        let units = prompt("Enter available units:");
+
+        if (units === null || units.trim() === "" ||
+            !Number.isInteger(Number(units)) || Number(units) <= 0) {
+            alert("Please enter a valid positive number of units.");
+            return;
+        }
+
+        let id = "STK" + String(Date.now()).slice(-5);
+
+        let row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${id}</td>
+            <td>${group}</td>
+            <td class="unit-count">${Number(units)}</td>
+            <td></td>
+            <td>
+                <button class="stock-update-btn" onclick="updateStock(this)">Update</button>
+                <button class="stock-delete-btn" onclick="deleteStock(this)">Delete</button>
+            </td>
+        `;
+
+        document.getElementById("stockTable").appendChild(row);
+        updateSummary();
+        alert("Blood stock added successfully!");
+    }
+
+    // Update Blood Stock
+    function updateStock(button) {
+        let row = button.closest("tr");
+        let currentUnits = row.querySelector(".unit-count").innerText;
+
+        let newUnits = prompt("Enter updated units:", currentUnits);
+
+        if (newUnits === null) return;
+
+        if (newUnits.trim() === "" ||
+            !Number.isInteger(Number(newUnits)) || Number(newUnits) < 0) {
+            alert("Please enter a valid number of units.");
+            return;
+        }
+
+        row.querySelector(".unit-count").innerText = Number(newUnits);
+        updateSummary();
+        alert("Blood stock updated successfully!");
+    }
+
+    // Delete Blood Stock
+    function deleteStock(button) {
+        if (confirm("Are you sure you want to delete this blood stock?")) {
+            button.closest("tr").remove();
+            updateSummary();
+            alert("Blood stock deleted successfully!");
+        }
+    }
+
+    updateSummary();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

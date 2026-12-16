@@ -1,0 +1,193 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Donation Camps - Life Blood Bank</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a class="navbar-brand text-white fw-bold" href="index.html">
+            🩸 Life Blood Bank
+        </a>
+
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link" href="AvailableBloodGroups.html">Blood Groups</a></li>
+                <li class="nav-item"><a class="nav-link" href="DonorSearch.html">Donor Search</a></li>
+                <li class="nav-item"><a class="nav-link active" href="BloodCamps.html">Blood Camps</a></li>
+                <li class="nav-item"><a class="nav-link" href="Contact.html">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Blood Camps Section -->
+<section class="blood-camps-section">
+    <div class="container">
+
+        <div class="blood-camps-heading text-center">
+            <h1>Blood Donation Camps</h1>
+            <p>Join a blood donation camp and become a life saver.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Camp 1 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="camp-card">
+                    <div class="camp-icon">🩸</div>
+                    <h3>Mega Blood Donation Camp</h3>
+                    <p><strong>📍 Location:</strong> Hyderabad</p>
+                    <p><strong>📅 Date:</strong> 20 December 2026</p>
+                    <p><strong>⏰ Time:</strong> 10:00 AM - 4:00 PM</p>
+                    <p><strong>Organizer:</strong> Life Blood Bank</p>
+                    <span class="camp-status">Upcoming</span>
+
+                    <button class="btn camp-register-btn"
+                        onclick="registerCamp('Mega Blood Donation Camp')">
+                        Register Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Camp 2 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="camp-card">
+                    <div class="camp-icon">❤️</div>
+                    <h3>Save Lives Blood Camp</h3>
+                    <p><strong>📍 Location:</strong> Vijayawada</p>
+                    <p><strong>📅 Date:</strong> 25 December 2026</p>
+                    <p><strong>⏰ Time:</strong> 9:00 AM - 3:00 PM</p>
+                    <p><strong>Organizer:</strong> Health Care Foundation</p>
+                    <span class="camp-status">Upcoming</span>
+
+                    <button class="btn camp-register-btn"
+                        onclick="registerCamp('Save Lives Blood Camp')">
+                        Register Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Camp 3 -->
+            <div class="col-lg-4 col-md-6">
+                <div class="camp-card">
+                    <div class="camp-icon">🩸</div>
+                    <h3>Community Blood Donation Camp</h3>
+                    <p><strong>📍 Location:</strong> Visakhapatnam</p>
+                    <p><strong>📅 Date:</strong> 30 December 2026</p>
+                    <p><strong>⏰ Time:</strong> 10:00 AM - 5:00 PM</p>
+                    <p><strong>Organizer:</strong> Community Welfare Group</p>
+                    <span class="camp-status">Upcoming</span>
+
+                    <button class="btn camp-register-btn"
+                        onclick="registerCamp('Community Blood Donation Camp')">
+                        Register Now
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Camp Registration Form -->
+        <div class="camp-registration-card">
+            <h3>Camp Registration</h3>
+            <p>Enter your details to register your interest in a blood donation camp.</p>
+
+            <form id="campForm" onsubmit="submitCampRegistration(event)">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="donorName">Full Name</label>
+                        <input type="text" id="donorName" class="form-control"
+                            placeholder="Enter your name" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="donorEmail">Email</label>
+                        <input type="email" id="donorEmail" class="form-control"
+                            placeholder="Enter your email" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="donorPhone">Phone Number</label>
+                        <input type="tel" id="donorPhone" class="form-control"
+                            placeholder="Enter 10 digit phone number"
+                            pattern="[0-9]{10}" maxlength="10" required>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label" for="campName">Select Camp</label>
+                        <select id="campName" class="form-select" required>
+                            <option value="">Choose a Camp</option>
+                            <option value="Mega Blood Donation Camp">Mega Blood Donation Camp</option>
+                            <option value="Save Lives Blood Camp">Save Lives Blood Camp</option>
+                            <option value="Community Blood Donation Camp">Community Blood Donation Camp</option>
+                        </select>
+                    </div>
+
+                    <div class="col-12 text-center">
+                        <button type="submit" class="btn camp-submit-btn">
+                            Submit Registration
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container text-center">
+        <h4>🩸 Life Blood Bank</h4>
+        <p>Every Drop Counts. Every Life Matters.</p>
+        <div class="footer-copy">
+            <p class="mb-0">&copy; 2026 Life Blood Bank. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+function registerCamp(camp) {
+    document.getElementById("campName").value = camp;
+
+    document.getElementById("campForm").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function submitCampRegistration(event) {
+    event.preventDefault();
+
+    let name = document.getElementById("donorName").value;
+    let camp = document.getElementById("campName").value;
+
+    alert("Thank you " + name + "! Your interest in " + camp +
+        " has been registered successfully.");
+
+    document.getElementById("campForm").reset();
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

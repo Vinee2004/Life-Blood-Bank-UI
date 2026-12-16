@@ -1,0 +1,240 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Donations - Life Blood Bank</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a class="navbar-brand text-white" href="index.html">🩸 Life Blood Bank</a>
+
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link text-white" href="AdminDashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="ManageDonors.html">Manage Donors</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="ManageRequests.html">Manage Requests</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="BloodStock.html">Blood Stock</a></li>
+                <li class="nav-item"><a class="nav-link text-white active" href="ManageDonations.html">Donations</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="Login.html">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="manage-donations-hero">
+    <div class="container">
+        <h1>Manage Blood Donations</h1>
+        <p>View and verify blood donation records</p>
+    </div>
+</section>
+
+<!-- Summary Cards -->
+<section class="container donation-summary-section">
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="donation-summary-card">
+                <h3 id="totalDonations">4</h3>
+                <p>Total Donations</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="donation-summary-card">
+                <h3 id="verifiedDonations">2</h3>
+                <p>Verified Donations</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="donation-summary-card">
+                <h3 id="pendingDonations">2</h3>
+                <p>Pending Verification</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- Donation Table -->
+<section class="container manage-donations-section">
+
+    <h2 class="donation-heading">Donation Records</h2>
+
+    <input type="text" id="donationSearch"
+        class="donation-search-box"
+        placeholder="Search by donor, blood group or ID...">
+
+    <div class="table-responsive">
+        <table class="table table-bordered table-hover donation-table">
+
+            <thead>
+                <tr>
+                    <th>Donation ID</th>
+                    <th>Donor Name</th>
+                    <th>Blood Group</th>
+                    <th>Units Donated</th>
+                    <th>Donation Date</th>
+                    <th>Verification Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="donationTable">
+
+                <tr>
+                    <td>DON001</td>
+                    <td>Rahul Kumar</td>
+                    <td>O+</td>
+                    <td>1</td>
+                    <td>10-11-2026</td>
+                    <td><span class="donation-verified">Verified</span></td>
+                    <td><button class="donation-view-btn" onclick="viewDonation(this)">View</button></td>
+                </tr>
+
+                <tr>
+                    <td>DON002</td>
+                    <td>Priya Sharma</td>
+                    <td>A+</td>
+                    <td>1</td>
+                    <td>12-11-2026</td>
+                    <td><span class="donation-pending">Pending</span></td>
+                    <td><button class="donation-verify-btn" onclick="verifyDonation(this)">Verify</button></td>
+                </tr>
+
+                <tr>
+                    <td>DON003</td>
+                    <td>Arjun Reddy</td>
+                    <td>B+</td>
+                    <td>1</td>
+                    <td>15-11-2026</td>
+                    <td><span class="donation-verified">Verified</span></td>
+                    <td><button class="donation-view-btn" onclick="viewDonation(this)">View</button></td>
+                </tr>
+
+                <tr>
+                    <td>DON004</td>
+                    <td>Sneha Rao</td>
+                    <td>AB+</td>
+                    <td>1</td>
+                    <td>18-11-2026</td>
+                    <td><span class="donation-pending">Pending</span></td>
+                    <td><button class="donation-verify-btn" onclick="verifyDonation(this)">Verify</button></td>
+                </tr>
+
+            </tbody>
+        </table>
+    </div>
+
+    <p id="noDonationsMessage" style="display:none; color:red;">
+        No donations found.
+    </p>
+
+    <div class="text-center">
+        <a href="AdminDashboard.html" class="donation-back-btn">Back to Dashboard</a>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container text-center">
+        <h4>🩸 Life Blood Bank</h4>
+        <p>Every Drop Counts. Every Life Matters.</p>
+        <div class="footer-copy">
+            <p class="mb-0">&copy; 2026 Life Blood Bank. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Search Donations
+    document.getElementById("donationSearch").addEventListener("keyup", function() {
+        let value = this.value.toLowerCase();
+        let rows = document.querySelectorAll("#donationTable tr");
+        let count = 0;
+
+        rows.forEach(function(row) {
+            if (row.innerText.toLowerCase().includes(value)) {
+                row.style.display = "";
+                count++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        document.getElementById("noDonationsMessage").style.display =
+            count === 0 ? "block" : "none";
+    });
+
+    // Update Summary
+    function updateDonationSummary() {
+        let rows = document.querySelectorAll("#donationTable tr");
+        let verified = 0;
+        let pending = 0;
+
+        rows.forEach(function(row) {
+            if (row.querySelector(".donation-verified")) {
+                verified++;
+            } else if (row.querySelector(".donation-pending")) {
+                pending++;
+            }
+        });
+
+        document.getElementById("totalDonations").innerText = rows.length;
+        document.getElementById("verifiedDonations").innerText = verified;
+        document.getElementById("pendingDonations").innerText = pending;
+    }
+
+    // Verify Donation
+    function verifyDonation(button) {
+        if (confirm("Are you sure you want to verify this donation?")) {
+            let row = button.closest("tr");
+
+            row.cells[5].innerHTML =
+                '<span class="donation-verified">Verified</span>';
+
+            button.className = "donation-view-btn";
+            button.innerText = "View";
+            button.setAttribute("onclick", "viewDonation(this)");
+
+            updateDonationSummary();
+            alert("Donation verified successfully!");
+        }
+    }
+
+    // View Donation
+    function viewDonation(button) {
+        let row = button.closest("tr");
+
+        alert(
+            "Donation ID: " + row.cells[0].innerText +
+            "\nDonor Name: " + row.cells[1].innerText +
+            "\nBlood Group: " + row.cells[2].innerText +
+            "\nUnits Donated: " + row.cells[3].innerText +
+            "\nDonation Date: " + row.cells[4].innerText +
+            "\nStatus: " + row.cells[5].innerText
+        );
+    }
+
+    updateDonationSummary();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

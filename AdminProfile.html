@@ -1,0 +1,201 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Profile - Life Blood Bank</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a class="navbar-brand text-white" href="index.html">🩸 Life Blood Bank</a>
+
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link text-white" href="AdminDashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="ManageUsers.html">Manage Users</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="ManageDonors.html">Manage Donors</a></li>
+                <li class="nav-item"><a class="nav-link text-white active" href="AdminProfile.html">My Profile</a></li>
+                <li class="nav-item"><a class="nav-link text-white" href="Login.html">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="admin-profile-hero">
+    <div class="container">
+        <h1>Admin Profile</h1>
+        <p>View and manage your administrator account details</p>
+    </div>
+</section>
+
+<!-- Profile Section -->
+<section class="container admin-profile-section">
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+
+            <div class="admin-profile-card">
+
+                <div class="admin-profile-header">
+                    <div class="admin-avatar">A</div>
+                    <h2 id="displayName">Admin User</h2>
+                    <p>System Administrator</p>
+                </div>
+
+                <div class="admin-profile-details">
+
+                    <div class="profile-detail-row">
+                        <span>Full Name</span>
+                        <strong id="nameValue">Admin User</strong>
+                    </div>
+
+                    <div class="profile-detail-row">
+                        <span>Email Address</span>
+                        <strong id="emailValue">admin@lifebloodbank.com</strong>
+                    </div>
+
+                    <div class="profile-detail-row">
+                        <span>Phone Number</span>
+                        <strong id="phoneValue">9876543210</strong>
+                    </div>
+
+                    <div class="profile-detail-row">
+                        <span>Role</span>
+                        <strong>Administrator</strong>
+                    </div>
+
+                    <div class="profile-detail-row">
+                        <span>Account Status</span>
+                        <strong class="admin-account-active">Active</strong>
+                    </div>
+
+                </div>
+
+                <div class="admin-profile-actions">
+                    <button class="admin-edit-btn" onclick="editProfile()">
+                        Edit Profile
+                    </button>
+
+                    <button class="admin-password-btn" onclick="changePassword()">
+                        Change Password
+                    </button>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a href="AdminDashboard.html" class="admin-profile-back-btn">
+            Back to Dashboard
+        </a>
+    </div>
+
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container text-center">
+        <h4>🩸 Life Blood Bank</h4>
+        <p>Every Drop Counts. Every Life Matters.</p>
+        <div class="footer-copy">
+            <p class="mb-0">&copy; 2026 Life Blood Bank. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Edit Admin Profile
+    function editProfile() {
+        let name = prompt("Enter Admin Name:",
+            document.getElementById("nameValue").innerText);
+
+        if (name === null) return;
+
+        if (name.trim() === "") {
+            alert("Name cannot be empty.");
+            return;
+        }
+
+        let email = prompt("Enter Admin Email:",
+            document.getElementById("emailValue").innerText);
+
+        if (email === null) return;
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
+            alert("Please enter a valid email address.");
+            return;
+        }
+
+        let phone = prompt("Enter Phone Number:",
+            document.getElementById("phoneValue").innerText);
+
+        if (phone === null) return;
+
+        if (!/^\d{10}$/.test(phone.trim())) {
+            alert("Please enter a valid 10-digit phone number.");
+            return;
+        }
+
+        document.getElementById("nameValue").innerText = name.trim();
+        document.getElementById("displayName").innerText = name.trim();
+        document.getElementById("emailValue").innerText = email.trim();
+        document.getElementById("phoneValue").innerText = phone.trim();
+
+        document.querySelector(".admin-avatar").innerText =
+            name.trim().charAt(0).toUpperCase();
+
+        alert("Profile updated successfully!");
+    }
+
+    // Change Password Demo
+    function changePassword() {
+        let oldPassword = prompt("Enter current password:");
+
+        if (oldPassword === null) return;
+
+        if (oldPassword.trim() === "") {
+            alert("Please enter your current password.");
+            return;
+        }
+
+        let newPassword = prompt("Enter new password:");
+
+        if (newPassword === null) return;
+
+        if (newPassword.length < 6) {
+            alert("New password must contain at least 6 characters.");
+            return;
+        }
+
+        let confirmPassword = prompt("Confirm new password:");
+
+        if (confirmPassword === null) return;
+
+        if (newPassword !== confirmPassword) {
+            alert("Passwords do not match!");
+            return;
+        }
+
+        alert("Password change demo completed!");
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

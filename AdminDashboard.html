@@ -1,0 +1,256 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Life Blood Bank</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">🩸 Life Blood Bank</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#adminNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="adminNavbar">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="AdminDashboard.html">Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Login.html">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Admin Hero -->
+<section class="admin-hero">
+    <div class="container">
+        <h1>Admin Dashboard</h1>
+        <p>Welcome, Administrator! Manage Life Blood Bank activities here.</p>
+    </div>
+</section>
+
+<!-- Dashboard Statistics -->
+<section class="admin-stats-section">
+    <div class="container">
+
+        <div class="admin-heading">
+            <h2>System Overview</h2>
+            <p>Overview of blood donation system activities</p>
+        </div>
+
+        <div class="row g-4">
+
+            <div class="col-md-3 col-sm-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">👥</div>
+                    <h5>Total Users</h5>
+                    <h2>120</h2>
+                    <p>Registered Users</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">🩸</div>
+                    <h5>Total Donors</h5>
+                    <h2>85</h2>
+                    <p>Blood Donors</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">📋</div>
+                    <h5>Blood Requests</h5>
+                    <h2>24</h2>
+                    <p>Total Requests</p>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="admin-stat-card">
+                    <div class="admin-stat-icon">💉</div>
+                    <h5>Blood Units</h5>
+                    <h2>104</h2>
+                    <p>Available Units (Demo)</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Admin Management -->
+<section class="admin-management-section">
+    <div class="container">
+
+        <div class="admin-heading">
+            <h2>Management Panel</h2>
+            <p>Manage users, donors, requests and blood stock.</p>
+        </div>
+
+        <div class="row g-4">
+
+            <!-- Manage Users -->
+            <div class="col-md-4">
+                <div class="admin-management-card">
+                    <div class="management-icon">👥</div>
+                    <h4>Manage Users</h4>
+                    <p>View and manage registered users in the system.</p>
+                    <a href="#" class="admin-management-btn"
+                       onclick="showMessage('Manage Users')">View Users</a>
+                </div>
+            </div>
+
+            <!-- Manage Donors -->
+            <div class="col-md-4">
+                <div class="admin-management-card">
+                    <div class="management-icon">🩸</div>
+                    <h4>Manage Donors</h4>
+                    <p>View donor information and donor registrations.</p>
+                    <a href="#" class="admin-management-btn"
+                       onclick="showMessage('Manage Donors')">View Donors</a>
+                </div>
+            </div>
+
+            <!-- Manage Requests -->
+            <div class="col-md-4">
+                <div class="admin-management-card">
+                    <div class="management-icon">📋</div>
+                    <h4>Manage Requests</h4>
+                    <p>Review blood requests and update their status.</p>
+                    <a href="#" class="admin-management-btn"
+                       onclick="showMessage('Manage Requests')">View Requests</a>
+                </div>
+            </div>
+
+            <!-- Blood Stock -->
+            <div class="col-md-4">
+                <div class="admin-management-card">
+                    <div class="management-icon">🏥</div>
+                    <h4>Blood Stock</h4>
+                    <p>Monitor blood group units available in the system.</p>
+                    <a href="AvailableBloodGroups.html" class="admin-management-btn">
+                        View Blood Stock
+                    </a>
+                </div>
+            </div>
+
+            <!-- Donation Records -->
+            <div class="col-md-4">
+                <div class="admin-management-card">
+                    <div class="management-icon">💉</div>
+                    <h4>Donation Records</h4>
+                    <p>Review donation records and verification details.</p>
+                    <a href="#" class="admin-management-btn"
+                       onclick="showMessage('Donation Records')">View Donations</a>
+                </div>
+            </div>
+
+            <!-- Admin Profile -->
+            <div class="col-md-4">
+                <div class="admin-management-card">
+                    <div class="management-icon">⚙️</div>
+                    <h4>Admin Profile</h4>
+                    <p>View administrator account information.</p>
+                    <a href="#" class="admin-management-btn"
+                       onclick="showMessage('Admin Profile')">View Profile</a>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Recent Blood Requests -->
+<section class="admin-requests-section">
+    <div class="container">
+
+        <h2>Recent Blood Requests</h2>
+        <p class="admin-subtitle">Latest requests submitted by users</p>
+
+        <div class="table-responsive">
+            <table class="table admin-table">
+                <thead>
+                    <tr>
+                        <th>Request ID</th>
+                        <th>Patient Name</th>
+                        <th>Blood Group</th>
+                        <th>Units</th>
+                        <th>Hospital</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>REQ001</td>
+                        <td>Rahul</td>
+                        <td>O+</td>
+                        <td>2</td>
+                        <td>City Hospital</td>
+                        <td><span class="admin-pending">Pending</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>REQ002</td>
+                        <td>Priya</td>
+                        <td>B+</td>
+                        <td>1</td>
+                        <td>Care Hospital</td>
+                        <td><span class="admin-approved">Approved</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>REQ003</td>
+                        <td>Arjun</td>
+                        <td>A-</td>
+                        <td>3</td>
+                        <td>City Medical Center</td>
+                        <td><span class="admin-pending">Pending</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container text-center">
+        <h4>🩸 Life Blood Bank</h4>
+        <p>Every Drop Counts. Every Life Matters.</p>
+
+        <div class="footer-copy">
+            <p class="mb-0">&copy; 2026 Life Blood Bank. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+    function showMessage(section) {
+        alert(section + " feature will be available soon!");
+    }
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

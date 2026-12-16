@@ -1,0 +1,246 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Donors - Life Blood Bank</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">🩸 Life Blood Bank</a>
+
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#donorNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="donorNavbar">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="AdminDashboard.html">Admin Dashboard</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Login.html">Logout</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="donors-hero">
+    <div class="container">
+        <h1>Manage Donors 🩸</h1>
+        <p>View and manage registered blood donors.</p>
+    </div>
+</section>
+
+<!-- Donor Summary -->
+<section class="donor-summary-section">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-md-4">
+                <div class="donor-summary-card">
+                    <h5>Total Donors</h5>
+                    <h2>85</h2>
+                    <p>Registered Donors</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="donor-summary-card">
+                    <h5>Available Donors</h5>
+                    <h2>68</h2>
+                    <p>Ready to Donate (Demo)</p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="donor-summary-card">
+                    <h5>Unavailable Donors</h5>
+                    <h2>17</h2>
+                    <p>Currently Unavailable</p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Donor List -->
+<section class="donor-list-section">
+    <div class="container">
+
+        <div class="donor-list-heading">
+            <h2>Registered Donors</h2>
+            <p>Donor details available in the system</p>
+        </div>
+
+        <!-- Search -->
+        <div class="donor-search-box">
+            <input type="text" id="donorSearch"
+                   placeholder="Search by name, blood group or city..."
+                   class="form-control">
+        </div>
+
+        <!-- Table -->
+        <div class="table-responsive">
+            <table class="table donor-table" id="donorTable">
+                <thead>
+                    <tr>
+                        <th>Donor ID</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Blood Group</th>
+                        <th>City</th>
+                        <th>Availability</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr>
+                        <td>D001</td>
+                        <td>Rahul Kumar</td>
+                        <td>rahul@gmail.com</td>
+                        <td>9876543210</td>
+                        <td>O+</td>
+                        <td>Hyderabad</td>
+                        <td><span class="donor-available">Available</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>D002</td>
+                        <td>Priya Sharma</td>
+                        <td>priya@gmail.com</td>
+                        <td>9876543211</td>
+                        <td>A+</td>
+                        <td>Vijayawada</td>
+                        <td><span class="donor-unavailable">Unavailable</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>D003</td>
+                        <td>Arjun Reddy</td>
+                        <td>arjun@gmail.com</td>
+                        <td>9876543212</td>
+                        <td>B+</td>
+                        <td>Hyderabad</td>
+                        <td><span class="donor-available">Available</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>D004</td>
+                        <td>Sneha Rao</td>
+                        <td>sneha@gmail.com</td>
+                        <td>9876543213</td>
+                        <td>AB+</td>
+                        <td>Guntur</td>
+                        <td><span class="donor-available">Available</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>D005</td>
+                        <td>Kiran Kumar</td>
+                        <td>kiran@gmail.com</td>
+                        <td>9876543214</td>
+                        <td>O-</td>
+                        <td>Visakhapatnam</td>
+                        <td><span class="donor-unavailable">Unavailable</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>D006</td>
+                        <td>Meena Devi</td>
+                        <td>meena@gmail.com</td>
+                        <td>9876543215</td>
+                        <td>B-</td>
+                        <td>Hyderabad</td>
+                        <td><span class="donor-available">Available</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>D007</td>
+                        <td>Ravi Teja</td>
+                        <td>ravi@gmail.com</td>
+                        <td>9876543216</td>
+                        <td>A-</td>
+                        <td>Warangal</td>
+                        <td><span class="donor-available">Available</span></td>
+                    </tr>
+
+                    <tr>
+                        <td>D008</td>
+                        <td>Divya Lakshmi</td>
+                        <td>divya@gmail.com</td>
+                        <td>9876543217</td>
+                        <td>AB-</td>
+                        <td>Vijayawada</td>
+                        <td><span class="donor-unavailable">Unavailable</span></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p id="noDonorsFound" class="text-center mt-3" style="display:none;">
+                No donors found.
+            </p>
+        </div>
+
+        <div class="donor-back-btn">
+            <a href="AdminDashboard.html">← Back to Admin Dashboard</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container text-center">
+        <h4>🩸 Life Blood Bank</h4>
+        <p>Every Drop Counts. Every Life Matters.</p>
+        <div class="footer-copy">
+            <p class="mb-0">&copy; 2026 Life Blood Bank. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Search Function -->
+<script>
+    const searchInput = document.getElementById("donorSearch");
+    const donorRows = document.querySelectorAll("#donorTable tbody tr");
+    const noDonorsFound = document.getElementById("noDonorsFound");
+
+    searchInput.addEventListener("input", function () {
+        let searchValue = searchInput.value.toLowerCase();
+        let visibleCount = 0;
+
+        donorRows.forEach(function (row) {
+            let rowText = row.innerText.toLowerCase();
+
+            if (rowText.includes(searchValue)) {
+                row.style.display = "";
+                visibleCount++;
+            } else {
+                row.style.display = "none";
+            }
+        });
+
+        noDonorsFound.style.display = visibleCount === 0 ? "block" : "none";
+    });
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

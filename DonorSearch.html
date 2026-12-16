@@ -1,0 +1,231 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Search - Life Blood Bank</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a class="navbar-brand text-white fw-bold" href="index.html">
+            🩸 Life Blood Bank
+        </a>
+
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="AvailableBloodGroups.html">Blood Groups</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="RequestBlood.html">Request Blood</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link active" href="DonorSearch.html">Donor Search</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="Contact.html">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Donor Search Section -->
+<section class="donor-search-section">
+    <div class="container">
+
+        <div class="donor-search-heading text-center">
+            <h1>Search Blood Donors</h1>
+            <p>Find registered donors based on blood group and city.</p>
+        </div>
+
+        <!-- Search Form -->
+        <div class="donor-search-card">
+
+            <h3>Find a Donor</h3>
+
+            <form id="donorSearchForm" onsubmit="searchDonors(event)">
+
+                <div class="row g-3">
+
+                    <div class="col-md-5">
+                        <label for="bloodGroup" class="form-label">Select Blood Group</label>
+                        <select id="bloodGroup" class="form-select" required>
+                            <option value="">Choose Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-5">
+                        <label for="city" class="form-label">Enter City</label>
+                        <input type="text" id="city" class="form-control"
+                            placeholder="Enter city name" required>
+                    </div>
+
+                    <div class="col-md-2 d-flex align-items-end">
+                        <button type="submit" class="btn donor-search-btn w-100">
+                            Search
+                        </button>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+
+        <!-- Donor Results -->
+        <div class="donor-results-card">
+
+            <h3>Available Donors</h3>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover text-center"
+                    id="donorSearchTable">
+
+                    <thead>
+                        <tr>
+                            <th>Donor ID</th>
+                            <th>Donor Name</th>
+                            <th>Blood Group</th>
+                            <th>City</th>
+                            <th>Phone Number</th>
+                            <th>Availability</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr data-group="O+" data-city="hyderabad">
+                            <td>D001</td>
+                            <td>Ravi Kumar</td>
+                            <td>O+</td>
+                            <td>Hyderabad</td>
+                            <td>9876500001</td>
+                            <td><span class="donor-available">Available</span></td>
+                        </tr>
+
+                        <tr data-group="A+" data-city="hyderabad">
+                            <td>D002</td>
+                            <td>Priya</td>
+                            <td>A+</td>
+                            <td>Hyderabad</td>
+                            <td>9876500002</td>
+                            <td><span class="donor-available">Available</span></td>
+                        </tr>
+
+                        <tr data-group="O+" data-city="vijayawada">
+                            <td>D003</td>
+                            <td>Suresh</td>
+                            <td>O+</td>
+                            <td>Vijayawada</td>
+                            <td>9876500003</td>
+                            <td><span class="donor-unavailable">Not Available</span></td>
+                        </tr>
+
+                        <tr data-group="B+" data-city="hyderabad">
+                            <td>D004</td>
+                            <td>Arjun</td>
+                            <td>B+</td>
+                            <td>Hyderabad</td>
+                            <td>9876500004</td>
+                            <td><span class="donor-available">Available</span></td>
+                        </tr>
+
+                        <tr data-group="O-" data-city="hyderabad">
+                            <td>D005</td>
+                            <td>Meena</td>
+                            <td>O-</td>
+                            <td>Hyderabad</td>
+                            <td>9876500005</td>
+                            <td><span class="donor-available">Available</span></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+            <p id="noDonorsMessage" class="no-donors-message">
+                Select a blood group and city to search for donors.
+            </p>
+
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="UserDashboard.html" class="btn donor-back-btn">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container text-center">
+        <h4>🩸 Life Blood Bank</h4>
+        <p>Every Drop Counts. Every Life Matters.</p>
+        <div class="footer-copy">
+            <p class="mb-0">&copy; 2026 Life Blood Bank. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- JavaScript -->
+<script>
+function searchDonors(event) {
+    event.preventDefault();
+
+    let selectedGroup = document.getElementById("bloodGroup").value;
+    let enteredCity = document.getElementById("city").value.trim().toLowerCase();
+
+    let rows = document.querySelectorAll("#donorSearchTable tbody tr");
+    let count = 0;
+
+    rows.forEach(function(row) {
+        let group = row.getAttribute("data-group");
+        let city = row.getAttribute("data-city");
+
+        if (group === selectedGroup && city === enteredCity) {
+            row.style.display = "";
+            count++;
+        } else {
+            row.style.display = "none";
+        }
+    });
+
+    let message = document.getElementById("noDonorsMessage");
+
+    if (count === 0) {
+        message.innerText = "No matching donors found.";
+        message.style.display = "block";
+    } else {
+        message.innerText = count + " matching donor(s) found.";
+        message.style.display = "block";
+    }
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

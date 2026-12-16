@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Request Blood - Life Blood Bank</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">
+            🩸 Life Blood Bank
+        </a>
+
+        <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse" data-bs-target="#navbarContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="about.html">About</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="AvailableBloodGroups.html">Blood Groups</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="Contact.html">Contact</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link register-btn" href="Register.html">Register</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Request Blood Hero -->
+<section class="request-hero">
+    <div class="container">
+        <span class="request-badge">Emergency Blood Support</span>
+        <h1>Request Blood</h1>
+        <p>Request blood for your loved ones. Every request matters.</p>
+    </div>
+</section>
+
+<!-- Request Blood Form -->
+<section class="request-section">
+    <div class="container">
+        <div class="request-card">
+
+            <div class="request-icon">🩸</div>
+            <h2>Blood Request Form</h2>
+            <p class="request-subtitle">Please fill in the details below</p>
+
+            <form id="bloodRequestForm">
+
+                <!-- Patient Details -->
+                <h5 class="request-form-heading">Patient Information</h5>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="patientName">Patient Name</label>
+                        <input type="text" class="form-control" id="patientName"
+                               placeholder="Enter patient name" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="requestEmail">Email Address</label>
+                        <input type="email" class="form-control" id="requestEmail"
+                               placeholder="Enter email address" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="requestPhone">Phone Number</label>
+                        <input type="tel" class="form-control" id="requestPhone"
+                               placeholder="Enter phone number" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="bloodGroup">Blood Group</label>
+                        <select class="form-select" id="bloodGroup" required>
+                            <option value="" selected disabled>Select blood group</option>
+                            <option>A+</option>
+                            <option>A-</option>
+                            <option>B+</option>
+                            <option>B-</option>
+                            <option>AB+</option>
+                            <option>AB-</option>
+                            <option>O+</option>
+                            <option>O-</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="unitsRequired">Units Required</label>
+                        <input type="number" class="form-control" id="unitsRequired"
+                               min="1" placeholder="Enter number of units" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="requiredDate">Required Date</label>
+                        <input type="date" class="form-control" id="requiredDate" required>
+                    </div>
+                </div>
+
+                <!-- Hospital Details -->
+                <h5 class="request-form-heading">Hospital Information</h5>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="hospitalName">Hospital Name</label>
+                        <input type="text" class="form-control" id="hospitalName"
+                               placeholder="Enter hospital name" required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="requestCity">City</label>
+                        <input type="text" class="form-control" id="requestCity"
+                               placeholder="Enter city" required>
+                    </div>
+
+                    <div class="col-12 mb-3">
+                        <label class="form-label" for="requestReason">Reason for Request</label>
+                        <textarea class="form-control" id="requestReason" rows="4"
+                                  placeholder="Explain why blood is required"></textarea>
+                    </div>
+                </div>
+
+                <!-- Confirmation -->
+                <div class="request-confirm">
+                    <input type="checkbox" id="requestConfirm" required>
+                    <label for="requestConfirm">
+                        I confirm that the information provided is correct.
+                    </label>
+                </div>
+
+                <!-- Submit -->
+                <button type="submit" class="request-submit-btn">
+                    Submit Blood Request
+                </button>
+
+            </form>
+        </div>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container text-center">
+        <h4>🩸 Life Blood Bank</h4>
+        <p>Every Drop Counts. Every Life Matters.</p>
+
+        <div class="footer-copy">
+            <p class="mb-0">&copy; 2026 Life Blood Bank. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- Frontend-only form message -->
+<script>
+    document.getElementById("bloodRequestForm").addEventListener("submit", function(event) {
+        event.preventDefault();
+        alert("Blood request form submitted! Backend will be connected later.");
+    });
+</script>
+
+</body>
+</html>

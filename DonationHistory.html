@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation History - Life Blood Bank</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="Styles.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg custom-navbar">
+    <div class="container">
+        <a class="navbar-brand text-white fw-bold" href="index.html">
+            🩸 Life Blood Bank
+        </a>
+
+        <button class="navbar-toggler bg-light" type="button"
+            data-bs-toggle="collapse" data-bs-target="#navbarMenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarMenu">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="UserDashboard.html">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="AvailableBloodGroups.html">Blood Groups</a></li>
+                <li class="nav-item"><a class="nav-link" href="RequestBlood.html">Request Blood</a></li>
+                <li class="nav-item"><a class="nav-link active" href="DonationHistory.html">Donation History</a></li>
+                <li class="nav-item"><a class="nav-link" href="Login.html">Logout</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Page Heading -->
+<section class="donation-history-section">
+    <div class="container">
+
+        <div class="donation-history-heading text-center">
+            <h1>My Donation History</h1>
+            <p>Track your blood donations and help save lives.</p>
+        </div>
+
+        <!-- Summary Cards -->
+        <div class="row g-4 mb-4">
+
+            <div class="col-md-6">
+                <div class="history-summary-card">
+                    <h5>Total Donations</h5>
+                    <h2>05</h2>
+                    <p>Successful Donations</p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="history-summary-card">
+                    <h5>Total Units Donated</h5>
+                    <h2>05</h2>
+                    <p>Units of Blood Donated</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Donation Table -->
+        <div class="donation-history-card">
+
+            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mb-3">
+                <h3>Donation Records</h3>
+
+                <input type="text" id="searchDonation"
+                    class="form-control donation-search"
+                    placeholder="Search by Donation ID or Blood Group"
+                    onkeyup="searchDonations()">
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover text-center"
+                    id="donationTable">
+
+                    <thead>
+                        <tr>
+                            <th>Donation ID</th>
+                            <th>Blood Group</th>
+                            <th>Units Donated</th>
+                            <th>Donation Date</th>
+                            <th>Verification Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>DON001</td>
+                            <td>O+</td>
+                            <td>1</td>
+                            <td>10-01-2026</td>
+                            <td><span class="status-verified">Verified</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>DON002</td>
+                            <td>A+</td>
+                            <td>1</td>
+                            <td>15-02-2026</td>
+                            <td><span class="status-verified">Verified</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>DON003</td>
+                            <td>B+</td>
+                            <td>1</td>
+                            <td>20-03-2026</td>
+                            <td><span class="status-pending">Pending</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>DON004</td>
+                            <td>AB+</td>
+                            <td>1</td>
+                            <td>12-04-2026</td>
+                            <td><span class="status-verified">Verified</span></td>
+                        </tr>
+
+                        <tr>
+                            <td>DON005</td>
+                            <td>O-</td>
+                            <td>1</td>
+                            <td>18-05-2026</td>
+                            <td><span class="status-rejected">Rejected</span></td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+            <p class="history-note">
+                Thank you for donating blood. Your contribution can save lives!
+            </p>
+
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="UserDashboard.html" class="btn history-back-btn">
+                Back to Dashboard
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    <div class="container text-center">
+        <h4>🩸 Life Blood Bank</h4>
+        <p>Every Drop Counts. Every Life Matters.</p>
+        <div class="footer-copy">
+            <p class="mb-0">&copy; 2026 Life Blood Bank. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+function searchDonations() {
+    let input = document.getElementById("searchDonation").value.toLowerCase();
+    let rows = document.querySelectorAll("#donationTable tbody tr");
+
+    rows.forEach(function(row) {
+        let text = row.innerText.toLowerCase();
+
+        row.style.display = text.includes(input) ? "" : "none";
+    });
+}
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
